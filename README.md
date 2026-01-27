@@ -1,10 +1,10 @@
-# Digital Twin: UR10e Robotic Arm Integration with ROS2 and Unity
+# Digital Twin: Brazo Robótico UR10e con ROS2 y Unity
 
 ![Badge de Licencia](https://img.shields.io/badge/License-MIT-green.svg) ![Badge de ROS2](https://img.shields.io/badge/ROS2-Jazzy-blue) ![Badge de Unity](https://img.shields.io/badge/Unity-6.3LTS-black) ![Badge de Docker](https://img.shields.io/badge/Docker-Enabled-blue)
 
 ## Descripción General
 
-This project implements a high-fidelity robotic simulation environment using **Unity** as a physics and visualization engine, connected via **ROS 2** for inter-node control and communication. The environment is designed for reproducibility on **Ubuntu**, incorporating **Docker** for deployment support.
+Este proyecto implementa una simulación robótica de alta fidelidad utilizando **Unity** como motor de física y visualización, conectado mediante **ROS 2** para control y comunicación entre nodos. El entorno está pensado para ser reproducible en **Ubuntu**, incluyendo soporte de despliegue con **Docker**.
 
 ## Índice
 
@@ -18,47 +18,47 @@ This project implements a high-fidelity robotic simulation environment using **U
 
 ## Características
 
-- Real-time physics simulation using Unity.
-- Bidirectional communication via ROS-TCP-Connector.
-- Containerized development environment (Docker).
-- Implementation of navigation, vision, and control algorithms within ROS 2 nodes.
+- Simulación física en tiempo real con Unity.
+- Comunicación bidireccional mediante ROS-TCP-Connector.
+- Entorno de desarrollo contenerizado (Docker).
+- Algoritmos de navegación/visión/control en nodos ROS 2.
 
 ## Estructura del Repositorio
 
-- `ur10e/`: Unity Project Directory.
-- `README.md`: Comprehensive installation and usage guide.
+- `My project/`: proyecto de Unity.
+- `README.md`: guía de instalación y uso.
 
 ## Requisitos Previos
 
-Before proceeding, ensure your system meets the following hardware and software requirements.
+Antes de comenzar, asegúrate de que tu sistema cumpla con los siguientes requisitos de hardware y software.
 
 ### Sistema Operativo
 
-- **Ubuntu** 22.04 LTS (recommended) / 20.04 LTS (compatible), native or via WSL2.
+- **Ubuntu** 22.04 LTS (recomendado) / 20.04 LTS (compatible), nativo o vía WSL2.
 
 ### Software Base
 
-- **Git**: Version control system.
-- **Docker Engine** and **Docker Compose**: Container orchestration.
-  - *Recommended Version:* 20.10+
-- **Unity Hub**: Unity editor version management.
-  - *Editor Version:* 6.3 LTS
-- **ROS 2 Jazzy**: Required for running native nodes outside containers.
+- **Git**: control de versiones.
+- **Docker Engine** y **Docker Compose**: orquestación de contenedores.
+  - *Versión recomendada:* 20.10+
+- **Unity Hub**: gestión de versiones del editor.
+  - *Versión del Editor:* 6.3 LTS
+- **ROS 2 Jazzy**: necesario para correr nodos nativos fuera de contenedores.
 
 ## Instalación y Configuración
 
-Follow these steps to set up the development environment.
+Sigue estos pasos para levantar el entorno de desarrollo.
 
 ### 1) Instalación de ROS 2 (Jazzy)
 
-To install the "Jazzy" distribution of ROS 2 on Ubuntu via Debian packages, refer to the official documentation:
+Para instalar la distribución "Jazzy" de ROS 2 en Ubuntu mediante paquetes Debian, es necesario seguir la documentación oficial:
 
-* **Link:** [ROS 2 Installation Guide on Ubuntu](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
-* **Instructions:** Ensure UTF-8 locale configuration, add ROS 2 repositories, and execute the installation command.
+* **Enlace:** [Guía de instalación de ROS 2 en Ubuntu](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
+* **Instrucciones:** Asegúrate de configurar la localización UTF-8, agregar los repositorios de ROS 2 y ejecutar el comando de instalación.
 
 ### 2) Instalación de Xacro (ROS 2 Jazzy)
 
-To facilitate the creation and maintenance of URDF files (robot models), install Xacro:
+Para facilitar la creación y mantenimiento de archivos URDF (modelos de robots), instala Xacro:
 
 ```bash
 sudo apt update
@@ -67,10 +67,10 @@ sudo apt install ros-jazzy-xacro
 
 ### Configuración Automática del Entorno
 
-To automatically load ROS 2 environment variables upon opening a new terminal, add the instruction to your user's configuration file:
+Para cargar las variables de entorno de ROS 2 automáticamente cada vez que abras una nueva terminal, agrega la instrucción al archivo de configuración de tu usuario:
 
-* **Purpose:** Eliminates the need to manually `source` the setup file in each new console.
-* **Instructions:** Execute the following command to append the line to your `.bashrc` file:
+* **Propósito:** Evita tener que escribir `source` manualmente al abrir una nueva consola.
+* **Instrucciones:** Ejecuta el siguiente comando para añadir la línea al final de tu archivo `.bashrc`:
 
 ```bash
 #cerrar todas las terminales luego de ejecutar esto
@@ -79,10 +79,10 @@ echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 
 ### 3) Instalación de Drivers de Universal Robots
 
-To establish communication and control with robots (real or simulated), install the official drivers for ROS 2 Jazzy:
+Para establecer la comunicación y control con los robots (reales o simulados), es necesario instalar los drivers oficiales para ROS 2 Jazzy:
 
-* **Description:** Installs the `ros-jazzy-ur` meta-package, which includes robot drivers, URDF descriptions, and communication tools.
-* **Instructions:** Execute the following command to install the controllers:
+* **Descripción:** Instala el meta-paquete `ros-jazzy-ur` que contiene los drivers del robot, descripciones (URDF) y herramientas de comunicación.
+* **Instrucciones:** Ejecuta el siguiente comando para instalar los controladores:
 
 ```bash
 sudo apt-get install ros-jazzy-ur
@@ -104,46 +104,46 @@ source install/setup.bash
 
 ### 4) Instalación de Docker
 
-To install the Docker engine on Ubuntu, refer to the official guide:
+Para instalar el motor de Docker en Ubuntu, es necesario seguir la guía oficial:
 
-* **Link:** [Docker Installation Guide for Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
-* **Instructions:** Follow the commands listed on the page step-by-step.
+* **Enlace:** [Guía de instalación de Docker para Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
+* **Instrucciones:** Sigue paso a paso los comandos listados en la página.
 
 ### 5) Configuración de Docker e Inicio de URSim
 
-Once Docker is installed, configure user permissions and start the Universal Robots simulator (E-Series) using the following commands:
+Una vez instalado Docker, es necesario configurar los permisos de usuario e iniciar el simulador de Universal Robots (E-Series) con los siguientes comandos:
 
-* **Configuration:** Allows Docker execution without `sudo` and downloads the necessary image.
-* **Instructions:** Copy and paste the following block into your terminal. **Note:** If this is the first time adding your user to the `docker` group, you may need to restart your session.
+* **Configuración:** Permite ejecutar Docker sin `sudo` y descarga la imagen necesaria.
+* **Instrucciones:** Copia y pega el siguiente bloque en tu terminal. **Nota:** Si es la primera vez que añades tu usuario al grupo `docker`, es posible que debas reiniciar tu sesión.
 
 ```bash
-# 1. Add the current user to the Docker group. You must log out or restart the computer to proceed to step 2.
+# 1. Añadir el usuario actual al grupo de Docker, debes de cerrar sesiòn o reinicar el equipo para pasar al paso 2
 sudo usermod -aG docker $USER
 ```
 ```bash
-# 2. Download the simulator image (E-Series)
+# 2. Descargar la imagen del simulador (E-Series)
 docker pull universalrobots/ursim_e-series
 ```
 ```bash
-# 3. Execute the simulator
-# VNC Access: port 5900 | Web Access: port 6080
+# 3. Ejecutar el simulador
+# Acceso VNC: puerto 5900 | Acceso Web: puerto 6080
 docker run --rm -it -p 5900:5900 -p 6080:6080 --name ursim universalrobots/ursim_e-series
 ```
 
 ### 6) Instalación de Unity Hub
 
-If using WSL, skip this step and install Unity Hub directly on Windows.
-To install Unity Hub on your Linux distribution, follow the detailed steps in the official manual:
+Si usas WSL omite este paso e instala Unity Hub directamente en Windows
+Para instalar Unity Hub en tu distribución de Linux, es necesario seguir los pasos detallados en el manual oficial:
 
-* **Link:** [Unity Hub Installation Guide](https://docs.unity3d.com/hub/manual/InstallHub.html#install-hub-linux)
-* **Instructions:** You will need to add the official Unity Technologies repository to your system and then install the package using your package manager.
+* **Enlace:** [Guía de instalación de Unity Hub](https://docs.unity3d.com/hub/manual/InstallHub.html#install-hub-linux)
+* **Instrucciones:** Deberás agregar el repositorio oficial de Unity Technologies a tu sistema y luego instalar el paquete mediante tu gestor de paquetes.
 
 ### 7) Instalación de URDF Importer en Unity
 
-To import URDF files into Unity, install the official `URDF-Importer` package from the package manager:
+Para importar archivos URDF en Unity, instala el paquete oficial `URDF-Importer` desde el administrador de paquetes:
 
-* **Repository:** [Unity-Technologies/URDF-Importer](https://github.com/Unity-Technologies/URDF-Importer)
-* **Instructions:** In Unity, navigate to **Window > Package Manager**, click the **+** button (top-left corner), select **"Add package from git URL..."**, and paste the following address:
+* **Repositorio:** [Unity-Technologies/URDF-Importer](https://github.com/Unity-Technologies/URDF-Importer)
+* **Instrucciones:** En Unity, ve a **Window > Package Manager**, haz clic en el botón **+** (esquina superior izquierda), selecciona **"Add package from git URL..."** y pega la siguiente dirección:
 
 ```text
 https://github.com/Unity-Technologies/URDF-Importer.git?path=/com.unity.robotics.urdf-importer#v0.5.2
@@ -158,8 +158,8 @@ cd ur10e_FIS-UNCP
 
 ## Notas
 
-- User must log out and log back in for Docker group permissions to take effect after executing `sudo usermod -aG docker $USER`.
-- URSim exposes:
+- Si ejecutas `sudo usermod -aG docker $USER`, cierra sesión y vuelve a entrar para que los permisos tomen efecto.
+- URSim expone:
   - VNC: `localhost:5900`
   - Web: `http://localhost:6080`
 
