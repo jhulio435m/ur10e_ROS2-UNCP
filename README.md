@@ -1,168 +1,81 @@
-# Digital Twin: Brazo Robótico UR10e con ROS2 y Unity
+# Plataforma de Simulación Robótica para Asistencia Quirúrgica en Realidad Virtual
 
-![Badge de Licencia](https://img.shields.io/badge/License-MIT-green.svg) ![Badge de ROS2](https://img.shields.io/badge/ROS2-Jazzy-blue) ![Badge de Unity](https://img.shields.io/badge/Unity-6.3LTS-black) ![Badge de Docker](https://img.shields.io/badge/Docker-Enabled-blue)
+![Badge de Licencia](https://img.shields.io/badge/License-MIT-green.svg) ![Badge de ROS2](https://img.shields.io/badge/ROS2-Jazzy-blue) ![Badge de Docker](https://img.shields.io/badge/Docker-Compose-red) ![Badge de Python](https://img.shields.io/badge/python-3.12%2B-orange) ![Badge de Unity](https://img.shields.io/badge/Unity-6.0LTS-black)
 
 ## Descripción General
 
-Este proyecto implementa una simulación robótica de alta fidelidad utilizando **Unity** como motor de física y visualización, conectado mediante **ROS 2** para control y comunicación entre nodos. El entorno está pensado para ser reproducible en **Ubuntu**, incluyendo soporte de despliegue con **Docker**.
+Este repositorio contiene la implementación de una plataforma de simulación robótica avanzada, diseñada para la investigación y desarrollo de sistemas de asistencia quirúrgica. El sistema integra múltiples brazos robóticos, como el **UR10e** y el **Arctos V2**, junto con herramientas especializadas como **OpenRST**, en un entorno de alta fidelidad.
+
+La plataforma utiliza **Unity** como motor de renderizado y simulación física, complementado por el framework de física **SofaPhysics** mediante el asset SofaUnity. Ofrece soporte nativo para interacción inmersiva con dispositivos de Realidad Virtual (**Meta Quest**). La arquitectura de software se basa en **ROS 2 (Jazzy)** para garantizar una comunicación robusta y modular entre los componentes del sistema. El entorno de desarrollo está completamente contenerizado con **Docker** para asegurar la portabilidad y reproducibilidad.
 
 ## Índice
 
-- Descripción General
-- Características
-- Estructura del Repositorio
-- Requisitos Previos
-- Instalación y Configuración
-- Notas
-- Licencia
+- [Descripción General](#descripción-general)
+- [Características Principales](#características-principales)
+- [Arquitectura del Ecosistema](#arquitectura-del-ecosistema)
+- [Requisitos de Sistema](#requisitos-de-sistema)
+- [Guía de Instalación](#guía-de-instalación)
+- [Código de Conducta](#código-de-conducta)
+- [Licencia](#licencia)
 
-## Características
+## Características Principales
 
-- Simulación física en tiempo real con Unity.
-- Comunicación bidireccional mediante ROS-TCP-Connector.
-- Entorno de desarrollo contenerizado (Docker).
-- Algoritmos de navegación/visión/control en nodos ROS 2.
+- **Simulación Multi-Robot:** Soporte para la simulación concurrente de diferentes arquitecturas de robots (UR10e, Arctos V2).
+- **Integración de Realidad Virtual:** Interacción y visualización inmersiva a través de Meta Quest para un control y monitoreo intuitivo.
+- **Física Avanzada con SofaPhysics:** Utilización del framework SofaPhysics para simulaciones de interacción precisas, especialmente en escenarios quirúrgicos.
+- **Arquitectura Modular ROS 2:** Comunicación desacoplada y robusta entre los nodos de control, planificación y percepción.
+- **Entorno Reproducible:** Configuración basada en Docker que simplifica el despliegue y la consistencia entre sistemas.
+- **Instrumentación Quirúrgica:** Integración de herramientas especializadas como OpenRST para simular procedimientos complejos.
 
-## Estructura del Repositorio
+## Arquitectura del Ecosistema
 
-- `My project/`: proyecto de Unity.
-- `README.md`: guía de instalación y uso.
+El proyecto se compone de varios repositorios modulares que funcionan de manera conjunta:
 
-## Requisitos Previos
+- **Plataforma Central (Este Repositorio):** Contiene el entorno de simulación de Unity, la configuración de ROS 2 y la documentación principal.
+- **[OpenRST]:** Modelo y lógica de control para el instrumento quirúrgico robótico.
+- **[ros2_arctos_HCMUT]:** Paquetes ROS 2 específicos para la integración y control del robot Arctos V2.
 
-Antes de comenzar, asegúrate de que tu sistema cumpla con los siguientes requisitos de hardware y software.
+[OpenRST]: https://github.com/jhulio435m/OpenRST
+[ros2_arctos_HCMUT]: https://github.com/jhulio435m/ros2_arctos_HCMUT
 
-### Sistema Operativo
+## Requisitos de Sistema
 
-- **Ubuntu** 22.04 LTS (recomendado) / 20.04 LTS (compatible), nativo o vía WSL2.
+- **Sistema Operativo:** Ubuntu 24.04 LTS (Nativo o vía WSL2). *Solo se garantiza la compatibilidad con esta versión.*
+- **Software:** Git, Docker Engine, Docker Compose, Unity Hub (Editor 6.0 LTS), y ROS 2 Jazzy.
+- **Hardware (VR):** Meta Quest 2 o superior con cable de enlace (Link Cable).
+- **Compatibilidad de SofaUnity:** El asset SofaUnity, que integra SofaPhysics, es **únicamente compatible con el sistema operativo Windows** para la ejecución de la simulación. El desarrollo puede realizarse en entornos Linux compatibles con Unity, pero la ejecución que utilice SofaUnity debe realizarse en Windows.
 
-### Software Base
+## Guía de Instalación
 
-- **Git**: control de versiones.
-- **Docker Engine** y **Docker Compose**: orquestación de contenedores.
-  - *Versión recomendada:* 20.10+
-- **Unity Hub**: gestión de versiones del editor.
-  - *Versión del Editor:* 6.3 LTS
-- **ROS 2 Jazzy**: necesario para correr nodos nativos fuera de contenedores.
+El proceso de instalación ha sido modularizado. Siga las guías en la carpeta `docs` en el orden recomendado:
 
-## Instalación y Configuración
 
-Sigue estos pasos para levantar el entorno de desarrollo.
+1.  **Configuración del Entorno ROS 2:**
+    - [Ver guía de instalación de ROS 2](./docs/ros2_setup.md)
 
-### 1) Instalación de ROS 2 (Jazzy)
+2.  **Instalación de Controladores de Robots:**
+    - [Ver guía de instalación de drivers de UR](./docs/ur_drivers_setup.md)
+    - *Nota: Para otros robots como Arctos, consulte la documentación de su respectivo repositorio.*
 
-Para instalar la distribución "Jazzy" de ROS 2 en Ubuntu mediante paquetes Debian, es necesario seguir la documentación oficial:
+3.  **Configuración de Docker y URSim:**
+    - [Ver guía de configuración de Docker](./docs/docker_setup.md)
 
-* **Enlace:** [Guía de instalación de ROS 2 en Ubuntu](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
-* **Instrucciones:** Asegúrate de configurar la localización UTF-8, agregar los repositorios de ROS 2 y ejecutar el comando de instalación.
+4.  **Configuración de Unity y VR:**
+    - [Ver guía de configuración de Unity](./docs/unity_setup.md)
 
-### 2) Instalación de Xacro (ROS 2 Jazzy)
+5.  **Clonar el Repositorio:**
+    ```bash
+    git clone https://github.com/jhulio435m/ur10e_ROS2-UNCP
+    cd ur10e_FIS-UNCP
+    ```
+## Código de Conducta
 
-Para facilitar la creación y mantenimiento de archivos URDF (modelos de robots), instala Xacro:
+Este proyecto se adhiere a un código de conducta para garantizar un entorno de colaboración respetuoso y constructivo. Se espera que todos los colaboradores sigan sus directrices.
 
-```bash
-sudo apt update
-sudo apt install ros-jazzy-xacro
-```
-
-### Configuración Automática del Entorno
-
-Para cargar las variables de entorno de ROS 2 automáticamente cada vez que abras una nueva terminal, agrega la instrucción al archivo de configuración de tu usuario:
-
-* **Propósito:** Evita tener que escribir `source` manualmente al abrir una nueva consola.
-* **Instrucciones:** Ejecuta el siguiente comando para añadir la línea al final de tu archivo `.bashrc`:
-
-```bash
-#cerrar todas las terminales luego de ejecutar esto
-echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
-```
-
-### 3) Instalación de Drivers de Universal Robots
-
-Para establecer la comunicación y control con los robots (reales o simulados), es necesario instalar los drivers oficiales para ROS 2 Jazzy:
-
-* **Descripción:** Instala el meta-paquete `ros-jazzy-ur` que contiene los drivers del robot, descripciones (URDF) y herramientas de comunicación.
-* **Instrucciones:** Ejecuta el siguiente comando para instalar los controladores:
-
-```bash
-sudo apt-get install ros-jazzy-ur
-sudo apt install python3-colcon-common-extensions python3-vcstool
-```
-```bash
-export COLCON_WS=~/workspace/ros_ur_driver
-mkdir -p $COLCON_WS/src
-cd $COLCON_WS
-git clone -b jazzy https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver.git src/Universal_Robots_ROS2_Driver
-rosdep init
-rosdep update
-vcs import src --skip-existing --input src/Universal_Robots_ROS2_Driver/Universal_Robots_ROS2_Driver.jazzy.repos
-rosdep update
-rosdep install --ignore-src --from-paths src -y
-colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
-source install/setup.bash
-```
-
-### 4) Instalación de Docker
-
-Para instalar el motor de Docker en Ubuntu, es necesario seguir la guía oficial:
-
-* **Enlace:** [Guía de instalación de Docker para Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
-* **Instrucciones:** Sigue paso a paso los comandos listados en la página.
-
-### 5) Configuración de Docker e Inicio de URSim
-
-Una vez instalado Docker, es necesario configurar los permisos de usuario e iniciar el simulador de Universal Robots (E-Series) con los siguientes comandos:
-
-* **Configuración:** Permite ejecutar Docker sin `sudo` y descarga la imagen necesaria.
-* **Instrucciones:** Copia y pega el siguiente bloque en tu terminal. **Nota:** Si es la primera vez que añades tu usuario al grupo `docker`, es posible que debas reiniciar tu sesión.
-
-```bash
-# 1. Añadir el usuario actual al grupo de Docker, debes de cerrar sesiòn o reinicar el equipo para pasar al paso 2
-sudo usermod -aG docker $USER
-```
-```bash
-# 2. Descargar la imagen del simulador (E-Series)
-docker pull universalrobots/ursim_e-series
-```
-```bash
-# 3. Ejecutar el simulador
-# Acceso VNC: puerto 5900 | Acceso Web: puerto 6080
-docker run --rm -it -p 5900:5900 -p 6080:6080 --name ursim universalrobots/ursim_e-series
-```
-
-### 6) Instalación de Unity Hub
-
-Si usas WSL omite este paso e instala Unity Hub directamente en Windows
-Para instalar Unity Hub en tu distribución de Linux, es necesario seguir los pasos detallados en el manual oficial:
-
-* **Enlace:** [Guía de instalación de Unity Hub](https://docs.unity3d.com/hub/manual/InstallHub.html#install-hub-linux)
-* **Instrucciones:** Deberás agregar el repositorio oficial de Unity Technologies a tu sistema y luego instalar el paquete mediante tu gestor de paquetes.
-
-### 7) Instalación de URDF Importer en Unity
-
-Para importar archivos URDF en Unity, instala el paquete oficial `URDF-Importer` desde el administrador de paquetes:
-
-* **Repositorio:** [Unity-Technologies/URDF-Importer](https://github.com/Unity-Technologies/URDF-Importer)
-* **Instrucciones:** En Unity, ve a **Window > Package Manager**, haz clic en el botón **+** (esquina superior izquierda), selecciona **"Add package from git URL..."** y pega la siguiente dirección:
-
-```text
-https://github.com/Unity-Technologies/URDF-Importer.git?path=/com.unity.robotics.urdf-importer#v0.5.2
-```
-
-### 8) Clonar el Repositorio
-
-```bash
-git clone https://github.com/jhulio435m/ur10e_FIS-UNCP.git
-cd ur10e_FIS-UNCP
-```
-
-## Notas
-
-- Si ejecutas `sudo usermod -aG docker $USER`, cierra sesión y vuelve a entrar para que los permisos tomen efecto.
-- URSim expone:
-  - VNC: `localhost:5900`
-  - Web: `http://localhost:6080`
+- [Leer el Código de Conducta](./CODE_OF_CONDUCT.md)
 
 ## Licencia
 
-MIT
+Este proyecto se distribuye bajo los términos de la Licencia MIT.
+
+- [Ver detalles de la Licencia](./LICENSE)
